@@ -47,9 +47,4 @@
 2. Set `DATABASE_URL` in `.env` (see `.env.example`).
 3. Run `npx prisma db push && npm run db:seed`.
 
-## Default Login Credentials (`/login`)
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@aaplaakole.in` | `Admin@123` |
-| **Editor** | `editor@aaplaakole.in` | `Editor@123` |
-| **Citizen** | `citizen@aaplaakole.in` | `Citizen@123` |
+
