@@ -1,0 +1,275 @@
+// Prisma Schema for Aapla Akole (आपलं अकोले)
+// Compatible with SQLite (local default), PostgreSQL, and TiDB/MySQL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  phone        String?
+  passwordHash String
+  role         String      @default("CITIZEN") // ADMIN | EDITOR | CITIZEN
+  grievances   Grievance[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Place {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  nameEn         String
+  nameMr         String
+  category       String   // FORTS_PEAKS | DAMS_WATERFALLS | ANCIENT_TEMPLES | CULTURE_HERITAGE
+  shortDescEn    String   @db.Text
+  shortDescMr    String   @db.Text
+  historyEn      String   @db.Text
+  historyMr      String   @db.Text
+  elevation      String?
+  distanceAkole  String
+  distancePune   String
+  distanceMumbai String
+  bestSeasonEn   String
+  bestSeasonMr   String
+  difficulty     String?  // Easy | Moderate | Challenging | N/A
+  latitude       Float
+  longitude      Float
+  imageUrl       String   @db.Text
+  galleryUrls    String   @db.Text // JSON string array
+  featured       Boolean  @default(false)
+  bookingUrl     String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Representative {
+  id             String            @id @default(cuid())
+  nameEn         String
+  nameMr         String
+  designationEn  String
+  designationMr  String
+  constituencyEn String
+  constituencyMr String
+  partyOrBodyEn  String
+  partyOrBodyMr  String
+  bioEn          String            @db.Text
+  bioMr          String            @db.Text
+  visionEn       String?           @db.Text
+  visionMr       String?           @db.Text
+  photoUrl       String
+  phone          String?
+  email          String?
+  isMla          Boolean           @default(false)
+  displayOrder   Int               @default(0)
+  works          DevelopmentWork[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+}
+
+model DevelopmentWork {
+  id               String          @id @default(cuid())
+  titleEn          String
+  titleMr          String
+  villageEn        String
+  villageMr        String
+  circleName       String
+  category         String          // ROADS_BRIDGES | WATER_IRRIGATION | TOURISM_HERITAGE | EDUCATION_HEALTH
+  status           String          // COMPLETED | IN_PROGRESS | SANCTIONED
+  budgetEn         String
+  budgetMr         String
+  descriptionEn    String          @db.Text
+  descriptionMr    String          @db.Text
+  progressPercent  Int             @default(0)
+  sanctionedYear   String
+  representativeId String?
+  representative   Representative? @relation(fields: [representativeId], references: [id], onDelete: SetNull)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+}
+
+model RevenueCircle {
+  id                  String    @id @default(cuid())
+  code                String    @unique
+  nameEn              String
+  nameMr              String
+  headquarterEn       String
+  headquarterMr       String
+  circleOfficerName   String
+  circleOfficerPhone  String
+  talathiContact      String
+  totalVillages       Int       @default(15)
+  totalGrampanchayats Int       @default(12)
+  villages            Village[]
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model Village {
+  id              String        @id @default(cuid())
+  nameEn          String
+  nameMr          String
+  grampanchayatEn String
+  grampanchayatMr String
+  population      Int?
+  pinCode         String?
+  isKeyVillage    Boolean       @default(false)
+  circleId        String
+  circle          RevenueCircle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model TahsilOfficial {
+  id              String   @id @default(cuid())
+  nameEn          String
+  nameMr          String
+  postEn          String
+  postMr          String
+  departmentEn    String
+  departmentMr    String
+  officeAddressEn String
+  officeAddressMr String
+  phone           String
+  email           String?
+  displayOrder    Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model CitizenService {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  titleEn          String
+  titleMr          String
+  departmentEn     String
+  departmentMr     String
+  feeEn            String
+  feeMr            String
+  processingTimeEn String
+  processingTimeMr String
+  documentsEn      String   @db.Text // JSON string array
+  documentsMr      String   @db.Text // JSON string array
+  officialUrl      String
+  displayOrder     Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Grievance {
+  id           String   @id @default(cuid())
+  ticketId     String   @unique
+  citizenName  String
+  mobile       String
+  circleName   String
+  villageName  String?
+  category     String   // ROAD | WATER_SUPPLY | ELECTRICITY | REVENUE_TAHSIL | TOURISM_SANITATION
+  description  String   @db.Text
+  imageUrl     String?  @db.Text
+  status       String   @default("SUBMITTED") // SUBMITTED | UNDER_REVIEW | FORWARDED | RESOLVED
+  adminRemarks String?  @db.Text
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Notice {
+  id         String   @id @default(cuid())
+  titleEn    String
+  titleMr    String
+  contentEn  String   @db.Text
+  contentMr  String   @db.Text
+  category   String   // ADVISORY | SCHEME | GRAMSABHA | EMERGENCY
+  isUrgent   Boolean  @default(false)
+  isPinned   Boolean  @default(false)
+  validUntil String?
+  linkUrl    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Sponsor {
+  id           String   @id @default(cuid())
+  nameEn       String
+  nameMr       String
+  taglineEn    String
+  taglineMr    String
+  tier         String   // CHIEF_PATRON | ASSOCIATE | INSTITUTIONAL
+  logoUrl      String?
+  websiteUrl   String?
+  contactPhone String?
+  displayOrder Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model College {
+  id              String   @id @default(cuid())
+  nameEn          String   @map("name_en")
+  nameMr          String   @map("name_mr")
+  locationEn      String   @map("location_en")
+  locationMr      String   @map("location_mr")
+  category        String   // ARTS_COMMERCE_SCIENCE | ENGINEERING_POLYTECHNIC | PHARMACY | MANAGEMENT_IT
+  affiliationEn   String   @map("affiliation_en")
+  affiliationMr   String   @map("affiliation_mr")
+  coursesOffered  String   @map("courses_offered") @db.Text
+  establishedYear Int      @map("established_year")
+  websiteUrl      String?  @map("website_url")
+  isFeatured      Boolean  @default(false) @map("is_featured")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("colleges")
+}
+
+model HotelResort {
+  id           String   @id @default(cuid())
+  nameEn       String   @map("name_en")
+  nameMr       String   @map("name_mr")
+  areaEn       String   @map("area_en")
+  areaMr       String   @map("area_mr")
+  type         String   // RESORT_STAY | FAMILY_RESTAURANT | HOTEL_LODGING | AGRO_TOURISM
+  specialtyEn  String   @map("specialty_en") @db.Text
+  specialtyMr  String   @map("specialty_mr") @db.Text
+  priceRange   String   @map("price_range") // ₹₹ | ₹₹₹ | ₹₹₹₹
+  contactPhone String   @map("contact_phone")
+  isSponsor    Boolean  @default(false) @map("is_sponsor")
+  isFeatured   Boolean  @default(false) @map("is_featured")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("hotels_resorts")
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("newsletter_subscribers")
+}
+
+model NewsletterIssue {
+  id           String   @id @default(cuid())
+  titleEn      String   @map("title_en")
+  titleMr      String   @map("title_mr")
+  issueLabelEn String   @map("issue_label_en")
+  issueLabelMr String   @map("issue_label_mr")
+  summaryEn    String   @map("summary_en") @db.Text
+  summaryMr    String   @map("summary_mr") @db.Text
+  coverImage   String   @map("cover_image") @db.Text
+  isPublished  Boolean  @default(true) @map("is_published")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("newsletter_issues")
+}

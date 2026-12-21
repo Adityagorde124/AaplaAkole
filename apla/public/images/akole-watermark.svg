@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" fill="none">
+  <!-- Sahyadri / Kalsubai Mountain Silhouette -->
+  <path
+    d="M40 370 L135 235 L205 295 L300 130 L395 285 L465 215 L560 370 Z"
+    fill="#D97706"
+    fill-opacity="0.22"
+  />
+  <!-- Secondary Ridge -->
+  <path
+    d="M80 370 L180 265 L250 320 L300 220 L355 315 L430 255 L520 370 Z"
+    fill="#B45309"
+    fill-opacity="0.10"
+  />
+  <!-- Hemadpanti Temple Shikhar & Mandapa (Amruteshwar / Kalsubai) -->
+  <g fill="#D97706" fill-opacity="0.25">
+    <!-- Kalash / Spire -->
+    <circle cx="300" cy="84" r="7" />
+    <path d="M294 94 L306 94 L303 108 L297 108 Z" />
+    <!-- Stepped Shikhar -->
+    <path d="M276 122 L324 122 L316 108 L284 108 Z" />
+    <path d="M262 142 L338 142 L328 124 L272 124 Z" />
+    <path d="M248 164 L352 164 L340 144 L260 144 Z" />
+    <!-- Sanctum Pillars & Arch -->
+    <path d="M236 168 L364 168 L364 182 L236 182 Z" />
+    <path d="M244 182 L262 182 L262 350 L244 350 Z" />
+    <path d="M338 182 L356 182 L356 350 L338 350 Z" />
+    <path d="M278 350 L278 242 C278 220 322 220 322 242 L322 350 L306 350 L306 254 C306 244 294 244 294 254 L294 350 Z" />
+  </g>
+  <!-- Bhandardara / Pravara Dam Waves -->
+  <path
+    d="M90 388 Q 160 370 230 388 T 370 388 T 510 388"
+    stroke="#14532D"
+    stroke-width="6"
+    stroke-linecap="round"
+    stroke-opacity="0.14"
+  />
+  <path
+    d="M120 408 Q 190 392 260 408 T 400 408 T 480 408"
+    stroke="#D97706"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-opacity="0.14"
+  />
+  <!-- Subtle Watermark Caption -->
+  <text
+    x="300"
+    y="456"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="30"
+    font-weight="700"
+    letter-spacing="6"
+    fill="#9A3412"
+    fill-opacity="0.24"
+  >
+    AAPLA AKOLE
+  </text>
+  <text
+    x="300"
+    y="486"
+    text-anchor="middle"
+    font-family="'Noto Sans Devanagari', sans-serif"
+    font-size="18"
+    font-weight="700"
+    letter-spacing="2"
+    fill="#14532D"
+    fill-opacity="0.15"
+  >
+    सह्याद्रीचे रत्न • अकोले तालुका
+  </text>
+</svg>

@@ -1,0 +1,34 @@
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import { requireStaff } from "@/lib/auth";
+
+export async function PATCH(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const staff = await requireStaff();
+  if (!staff) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const body = await req.json();
+  const grievance = await prisma.grievance.update({
+    where: { id: params.id },
+    data: {
+      status: body.status,
+      adminRemarks: body.adminRemarks
+    }
+  });
+  return NextResponse.json({ grievance });
+}
+
+export async function DELETE(
+  _req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const staff = await requireStaff();
+  if (!staff) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  await prisma.grievance.delete({ where: { id: params.id } });
+  return NextResponse.json({ ok: true });
+}

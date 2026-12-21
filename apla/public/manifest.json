@@ -1,0 +1,18 @@
+{
+  "name": "आपलं अकोले | Aapla Akole",
+  "short_name": "Aapla Akole",
+  "description": "Akole Taluka Civic Governance, 12 Revenue Circles, Tourism & Utility Portal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#14532D",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/images/akole-watermark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
